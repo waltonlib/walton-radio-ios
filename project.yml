@@ -1,1 +1,43 @@
+# 版本變更紀錄：
+# 20261218_v01 - 重新產出：XcodeGen 專案設定（iOS 15.0、Xcode 16.0 格式、Bundle ID com.walton.webradio、Manual 簽署）
+#                ＋ 雲端無簽章編譯參數、關閉 User Script Sandboxing 以相容 CocoaPods 嵌入腳本、產生共用 Scheme 供 xcodebuild 使用
 
+name: WaltonRadio
+
+options:
+  bundleIdPrefix: com.walton
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+
+targets:
+  WaltonRadio:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.walton.webradio
+        PRODUCT_NAME: WaltonRadio
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "20261218"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        # 簽署：雲端只產出無簽章 .ipa，由 Sideloadly / SideStore 以免費 Apple ID 自簽
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+        DEVELOPMENT_TEAM: ""
+        # Xcode 15 起預設開啟腳本沙箱，會讓 CocoaPods「[CP] Embed Pods Frameworks」複製 MobileVLCKit 失敗
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+        ENABLE_BITCODE: "NO"
+    scheme: {}
